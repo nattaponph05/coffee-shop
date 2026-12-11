@@ -1,4 +1,4 @@
-project name: coffee-shop
+# Coffee Shop ร้านกาแฟของ Nattapon
 
 author: ณัฐพร พรมรักษา 67312083
 
