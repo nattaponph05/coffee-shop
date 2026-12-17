@@ -1,0 +1,32 @@
+### ทดสอบ API ด้วย VS Code REST Client (คลิก "Send Request" เหนือแต่ละคำขอ)
+@baseUrl = http://localhost:8081/api
+
+### อ่านเมนูกาแฟทั้งหมด
+GET {{baseUrl}}/coffees
+
+### อ่านเมนูกาแฟ id 1
+GET {{baseUrl}}/coffees/1
+
+### สร้างเมนูกาแฟใหม่ ต้องได้ 201 Created
+POST {{baseUrl}}/coffees
+Content-Type: application/json
+
+{ "name": "Americano", "price": 55, "type": "iced", "description": "อเมริกาโน่เย็นไม่ใส่น้ำตาล" }
+
+### แก้ไขบางฟิลด์ (เปลี่ยนราคาและสถานะ available เป็น false)
+PATCH {{baseUrl}}/coffees/1
+Content-Type: application/json
+
+{ "price": 55, "available": false }
+
+### ลบเมนูกาแฟ ต้องได้ 204 No Content
+DELETE {{baseUrl}}/coffees/4
+
+### ส่งข้อมูลไม่ครบ ต้องได้ 400
+POST {{baseUrl}}/coffees
+Content-Type: application/json
+
+{ "name": "Cappuccino" }
+
+### เมนูกาแฟที่ไม่มีอยู่ ต้องได้ 404
+GET {{baseUrl}}/coffees/999
