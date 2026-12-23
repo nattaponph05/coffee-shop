@@ -19,6 +19,12 @@ Content-Type: application/json
 
 { "price": 55, "available": false }
 
+### แก้ไขสถานะ available เป็น false (บทที่ 5)
+PATCH {{baseUrl}}/coffees/2
+Content-Type: application/json
+
+{ "available": false }
+
 ### ลบเมนูกาแฟ ต้องได้ 204 No Content
 DELETE {{baseUrl}}/coffees/4
 
